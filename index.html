@@ -9,8 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="When Fine-Tuning Drifts: Mitigating Policy Drift with Base Action-Field Regularization">
   <meta property="og:description" content="Diagnosing and controlling policy drift in robot learning.">
-  <meta property="og:image" content="https://bafr-robot.github.io/media/bafr-milk.gif">
-  <meta property="og:image:alt" content="After the milk moves, BC reaches for its old spot. BAFR picks up the milk.">
+  <meta property="og:image" content="https://bafr-robot.github.io/teaser.png">
   <meta property="og:url" content="https://bafr-robot.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="./bulma.min.css">
@@ -49,10 +48,7 @@
     </div>
   </section>
   <figure class="teaser">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="teaser.png" width="2050" height="746">
-      <img width="528" height="538" style="max-width: 528px; height: auto" src="media/bafr-milk.gif" alt="After the milk moves, BC only (30k) picks cream cheese from the old spot. BAFR (15k) puts the milk in the basket.">
-    </picture>
+    <a href="teaser.png"><img width="2050" height="746" src="teaser.png" alt="Behavior cloning can favor familiar actions. BAFR helps retain the ability to change actions when the task changes."></a>
     <figcaption>After fine-tuning, a robot may repeat a familiar action even when the target changes.</figcaption>
   </figure>
   <section class="comparison" id="rollouts" aria-labelledby="compare-title">
