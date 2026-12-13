@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How can a robot learn from a few demonstrations without losing the ability to adapt when a task changes?">
+  <title>When Fine-Tuning Drifts: Mitigating Policy Drift with Base Action-Field Regularization</title>
+  <link rel="canonical" href="https://bafr-robot.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="When Fine-Tuning Drifts: Mitigating Policy Drift with Base Action-Field Regularization">
+  <meta property="og:description" content="Diagnosing and controlling policy drift in robot learning.">
+  <meta property="og:image" content="https://bafr-robot.github.io/teaser.png">
+  <meta property="og:url" content="https://bafr-robot.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans%7CNoto+Sans%7CCastoro&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop has-text-centered">
+        <h1 class="title is-1 publication-title">When Fine-Tuning Drifts: <span>Mitigating Policy Drift with</span> <span><span class="term">Base Action-Field</span> Regularization</span></h1>
+        <div class="is-size-5 publication-authors">
+          <span class="author-block"><a href="https://jo1jun.github.io/" rel="noreferrer noopener" target="_blank">Wonjun Jo</a><sup>1</sup>,</span>
+          <span class="author-block"><a href="https://sites.google.com/view/namhyeonwoo/home" rel="noreferrer noopener" target="_blank">Nam Hyeon-Woo</a><sup>1</sup>,</span>
+          <span class="author-block"><a href="https://yohanpark.me/" rel="noreferrer noopener" target="_blank">Yohan Park</a><sup>2</sup>,</span>
+          <span class="author-block"><a href="https://hyunwoo-ha.github.io/" rel="noreferrer noopener" target="_blank">Hyunwoo Ha</a><sup>1</sup>,</span>
+          <span class="author-block"><a href="https://ami.kaist.ac.kr/members/tae-hyun-oh" rel="noreferrer noopener" target="_blank">Tae-Hyun Oh</a><sup>2</sup></span>
+        </div>
+        <div class="is-size-5 publication-authors affiliations">
+          <span><sup>1</sup>POSTECH</span><span><sup>2</sup>KAIST</span>
+        </div>
+        <div class="publication-links" aria-label="Research resources">
+          <span class="button is-normal is-rounded is-dark" aria-disabled="true" title="Paper is not yet available">
+            <span class="icon"><i class="fas fa-file-alt" aria-hidden="true"></i></span><span>Paper</span><span class="is-sr-only"> (not yet available)</span></span>
+          <span id="arxiv-link" class="button is-normal is-rounded is-dark" aria-disabled="true" title="Awaiting arXiv ID">
+            <span class="icon"><i class="ai ai-arxiv" aria-hidden="true"></i></span><span>arXiv</span><span class="is-sr-only"> (not yet available)</span></span>
+          <a id="code-link" class="button is-normal is-rounded is-dark" href="https://github.com/kaist-ami/BAFR" target="_blank" rel="noopener noreferrer" title="Source code coming soon">
+            <span class="icon"><i class="fab fa-github" aria-hidden="true"></i></span><span>Code</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <figure class="teaser">
+    <img width="2050" height="746" src="teaser.png" alt="Behavior cloning can drift toward actions seen in demonstrations. Base Action-Field Regularization limits drift, helping the policy cover perturbations that require a different action.">
+  </figure>
+  <section class="part abstract" aria-labelledby="abstract">
+    <h2 class="title is-3" id="abstract">Abstract</h2>
+    <p>After fine-tuning on a few demonstrations, a robot can succeed on familiar tasks yet repeat the demonstrated action when a new situation calls for a different one. We call this <em>fine-tuning drift</em>.</p>
+    <p>We measure how well the policy fits the demonstrations (<em>Target Error</em>) and how far it departs from the pretrained policy (<em>Prior Drift</em>). We use these diagnostics to select a checkpoint without rollouts. During training, <strong>Base Action-Field Regularization (BAFR)</strong> limits unnecessary changes to the pretrained policy’s action field.</p>
+    <p>On LIBERO-PRO perturbations that require a different action, the official fine-tuned policy succeeds in 26.12% of trials. Success rises to 35.88% with Pareto checkpoint selection and 42.12% with BAFR.</p>
+  </section>
+</main>
+</body>
+</html>
