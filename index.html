@@ -71,6 +71,10 @@
     <a href="teaser.png"><img width="2050" height="746" src="teaser.png" alt="Behavior cloning can favor familiar actions. BAFR helps retain the ability to change actions when the task changes."></a>
     <figcaption>After fine-tuning, a robot may repeat a familiar action even when the target changes.</figcaption>
   </figure>
+  <section class="part abstract" id="abstract" aria-labelledby="abstract-title">
+    <h2 class="title is-3" id="abstract-title">Abstract</h2>
+    <p>Generalist robot policies acquire broad visuomotor priors through pretraining. However, few-demonstration behavior cloning (BC) fine-tuning can overfit to demonstrated action patterns while still appearing successful on the original task distribution. The resulting policy may appear successful when repeating demonstrated actions suffices, but becomes less robust when it should output a different action. We refer to this phenomenon as <em>fine-tuning drift</em>. To analyze fine-tuning drift, we introduce two quantitative diagnostics: <em>Target Error</em>, which quantifies the mismatch between target and predicted actions, and <em>Prior Drift</em>, which measures deviation from the pretrained action prior. We observe that Target Error and Prior Drift typically have a trade-off behavior, yet a robustly adapted policy should achieve both low Target Error and low Prior Drift. Building on this insight, we propose Target Error–Prior Drift Pareto control to select a robustly adapted policy from candidates. Furthermore, we propose <em>Base Action-Field Regularization</em> (BAFR) to incorporate this diagnosis in training. On the LIBERO-PRO benchmark, our method improves action-changing success rate from 26.12% to 42.12% while preserving action-preserving performance, improving the overall success rate from 65.70% to 73.05%.</p>
+  </section>
   <section class="comparison" id="rollouts" aria-labelledby="compare-title">
     <h2 class="title is-3" id="compare-title">Simulation Rollouts</h2>
 
