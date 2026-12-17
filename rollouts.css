@@ -13,7 +13,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-se
 .hardware .fine{margin:6px auto;color:#536479}
 .hardware video{aspect-ratio:4/3;background:#132132;pointer-events:auto;cursor:pointer}
 .hardware .toolbar{position:static;padding:0;margin:10px auto 16px}
-.hardware .toolbar .fine{margin:0}
 .hardware .real-pair{margin-bottom:10px}
 #real-play{font-weight:600;min-width:115px}
 #real-status{font-size:13px;color:#8a362d}

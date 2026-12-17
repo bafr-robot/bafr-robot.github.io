@@ -44,8 +44,8 @@
   </script>
   <link rel="stylesheet" href="./bulma.min.css">
   <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="rollouts.css?v=7">
-  <script src="rollouts.js?v=7" defer></script>
+  <link rel="stylesheet" href="rollouts.css?v=8">
+  <script src="rollouts.js?v=8" defer></script>
 </head>
 <body>
 <main>
@@ -104,7 +104,6 @@
       <button type="button" id="reset" aria-label="Start over" title="Start over">↺</button>
       <input type="range" aria-label="Seek all four videos" id="time" min="0" max="11.6" step=".05" value="0">
       <output id="stamp" for="time">0.0 / 11.6 s</output>
-      <select id="rate" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1">1×</option><option value="2" selected>2×</option></select>
     </div>
     <p id="status" role="status"></p>
     <p class="exports"><a id="movie" href="BAFR-bowl-comparison.mp4" download>Download 2×2 video</a></p>
@@ -127,7 +126,6 @@
       <button id="real-play" type="button">Play both</button>
       <button id="real-reset" type="button" aria-label="Restart real robot clips" title="Start over">↺</button>
       <input id="real-time" type="range" aria-label="Seek both real robot clips" min="0" max="9" step=".01" value="0">
-      <span class="fine">12×</span>
       <select id="real-trial" aria-label="Select a real robot clip">
         <option value="1">Clip 1</option>
         <option value="2">Clip 2</option>

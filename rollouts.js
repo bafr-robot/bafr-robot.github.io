@@ -38,7 +38,8 @@ const kinds = {AP:'Action-preserving', AC:'Action-changing'};
 const models = ['bc30','bafr15'];
 const examples = document.querySelectorAll('[data-scene]');
 const camera = $('camera'), play = $('play');
-const slider = $('time'), stamp = $('stamp'), rate = $('rate');
+const slider = $('time'), stamp = $('stamp');
+const rolloutSpeed = 8;
 let end = Number(slider.max);
 let videos = [], clock, active = false, raf, token = 0;
 function renderTime(t) {
@@ -82,7 +83,6 @@ async function start() {
   const t = Number(slider.value);
   try {
     const ready = videos.filter(v => !v.duration || t < v.duration - .01);
-    for (const v of ready) v.playbackRate = Number(rate.value);
     await Promise.all(ready.map(v => v.play()));
     if (gen === token) update();
   } catch (error) {
@@ -128,6 +128,7 @@ function loadExamples(task) {
         '</figcaption><div class="screen"><video muted playsinline preload="auto"></video></div>';
       const v = fig.querySelector('video');
       v.muted = true;
+      v.defaultPlaybackRate = v.playbackRate = rolloutSpeed;
       v.src = 'media/' + task + '-' + kind.toLowerCase() + '-' + key + '.mp4';
       v.setAttribute('aria-label', name + ': ' + label + ' at ' + steps + '. ' + caption);
       v.addEventListener('error', () => {
@@ -149,7 +150,6 @@ play.onclick = toggle;
 $('reset').onclick = () => { pause(); seek(0); play.textContent = 'Play all'; };
 for (const b of examples) b.onclick = () => loadExamples(b.dataset.scene);
 camera.onchange = setCamera;
-rate.onchange = () => videos.forEach(v => v.playbackRate = Number(rate.value));
 slider.oninput = () => { pause(); seek(Number(slider.value)); };
 const real = [$('bc20'), $('bc5')];
 const trial = $('real-trial'), realTime = $('real-time'), realPlay = $('real-play');
@@ -211,6 +211,8 @@ realPlay.onclick = toggleReal;
 $('real-reset').onclick = () => seekReal(0);
 realTime.oninput = () => seekReal(Number(realTime.value));
 for (const v of real) {
+  // The hardware MP4s already compress 96 seconds of motion into 8 seconds.
+  v.defaultPlaybackRate = v.playbackRate = rolloutSpeed / 12;
   v.onclick = toggleReal;
   v.onerror = () => { stopReal(); $('real-status').textContent = 'Video unavailable: ' + v.getAttribute('aria-label'); };
 }
