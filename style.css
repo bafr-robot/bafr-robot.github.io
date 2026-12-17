@@ -19,8 +19,7 @@ body {font-family:"Noto Sans", sans-serif}
 :focus-visible {outline:3px solid #238bd3; outline-offset:3px}
 @media (max-width:790px) {
   .hero-body {padding:2rem 1rem 1rem}
-  .title.publication-title {font-size:clamp(1.33rem,6.35vw,2.7rem)}
-  .publication-title span {display:block; text-wrap:balance}
+  .title.publication-title {font-size:clamp(1.75rem,5.6vw,2.7rem)}
   .teaser {padding:1rem}
   .abstract p {text-align:left}
   .part h2.title {font-size:1.75rem}

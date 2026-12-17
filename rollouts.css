@@ -1,5 +1,4 @@
-body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#253447}
-.publication-authors,.publication-title{font-family:inherit}
+body{color:#253447}
 .comparison{margin:0 auto;padding:24px 20px 36px;width:min(100%,970px);text-align:center}
 .comparison h2.title{margin-bottom:8px}.explain,.fine{color:#526579;font-size:15px}
 .options,.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin:17px auto 9px}
