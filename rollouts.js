@@ -39,7 +39,7 @@ const models = ['bc30','bafr15'];
 const examples = document.querySelectorAll('[data-scene]');
 const camera = $('camera'), play = $('play');
 const slider = $('time'), stamp = $('stamp');
-const rolloutSpeed = 8;
+const simulationSpeed = 2.5;
 let end = Number(slider.max);
 let videos = [], clock, active = false, raf, token = 0;
 function renderTime(t) {
@@ -128,7 +128,7 @@ function loadExamples(task) {
         '</figcaption><div class="screen"><video muted playsinline preload="auto"></video></div>';
       const v = fig.querySelector('video');
       v.muted = true;
-      v.defaultPlaybackRate = v.playbackRate = rolloutSpeed;
+      v.defaultPlaybackRate = v.playbackRate = simulationSpeed;
       v.src = 'media/' + task + '-' + kind.toLowerCase() + '-' + key + '.mp4';
       v.setAttribute('aria-label', name + ': ' + label + ' at ' + steps + '. ' + caption);
       v.addEventListener('error', () => {
@@ -154,6 +154,17 @@ slider.oninput = () => { pause(); seek(Number(slider.value)); };
 const real = [$('bc20'), $('bc5')];
 const trial = $('real-trial'), realTime = $('real-time'), realPlay = $('real-play');
 let playingReal = false, realFrame, realToken = 0;
+// Both hardware clips are encoded at 12x. Use the same clock for the
+// approach and slow down together for the final grasp, lift and hold.
+function realRateAt(t) {
+  return (t < 6 ? 16 : 8) / 12;
+}
+function syncRealRate(t) {
+  const rate = realRateAt(t);
+  for (const v of real) {
+    if (v.playbackRate !== rate) v.playbackRate = rate;
+  }
+}
 function stopReal() {
   ++realToken;
   playingReal = false;
@@ -163,6 +174,7 @@ function stopReal() {
 }
 function seekReal(t) {
   stopReal();
+  syncRealRate(t);
   real.forEach(v => { v.currentTime = t; });
   realTime.value = t;
   realPlay.textContent = t >= 8.99 ? 'Replay' : 'Play both';
@@ -172,6 +184,7 @@ function updateReal() {
   const [left, right] = real;
   realTime.value = left.currentTime;
   if (left.ended) { seekReal(9); return; }
+  syncRealRate(left.currentTime);
   if (!right.seeking && Math.abs(left.currentTime - right.currentTime) > .1) right.currentTime = left.currentTime;
   realFrame = requestAnimationFrame(updateReal);
 }
@@ -211,8 +224,7 @@ realPlay.onclick = toggleReal;
 $('real-reset').onclick = () => seekReal(0);
 realTime.oninput = () => seekReal(Number(realTime.value));
 for (const v of real) {
-  // The hardware MP4s already compress 96 seconds of motion into 8 seconds.
-  v.defaultPlaybackRate = v.playbackRate = rolloutSpeed / 12;
+  v.defaultPlaybackRate = v.playbackRate = realRateAt(0);
   v.onclick = toggleReal;
   v.onerror = () => { stopReal(); $('real-status').textContent = 'Video unavailable: ' + v.getAttribute('aria-label'); };
 }
