@@ -47,8 +47,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./style.css?v=20261217-1">
-  <link rel="stylesheet" href="rollouts.css?v=9">
-  <script src="rollouts.js?v=20261218-1" defer></script>
+  <link rel="stylesheet" href="rollouts.css?v=20261218-2">
+  <script src="rollouts.js?v=20261218-2" defer></script>
 </head>
 <body>
 <main>
@@ -99,6 +99,7 @@
         <button type="button" data-scene="pair" aria-pressed="false">Two items</button>
       </div>
       <select id="camera" aria-label="Camera view"><option value="both">Front + wrist</option><option value="front">Front</option><option value="wrist">Wrist</option></select>
+      <button class="view-toggle" type="button" aria-controls="examples"><i class="fas fa-expand-alt" aria-hidden="true"></i> <span>Enlarge</span></button>
     </div>
     <p class="takeaway" id="insight" aria-live="polite"></p>
     <div id="examples"></div>
@@ -115,7 +116,10 @@
   <section class="comparison hardware" id="real" aria-labelledby="real-title">
     <h2 class="title is-3" id="real-title">Real Robot</h2>
     <p class="explain">Franka Research 3 · Pick up the black box after a position shift.</p>
-    <div class="example real-pair">
+    <div class="options real-options">
+      <button class="view-toggle" type="button" aria-controls="robot-pair"><i class="fas fa-expand-alt" aria-hidden="true"></i> <span>Enlarge</span></button>
+    </div>
+    <div class="example real-pair" id="robot-pair">
       <figure class="clip">
         <figcaption><div>BC only <span>· 20k steps</span></div><b id="result20" class="fail">✕ Failure</b></figcaption>
         <video id="bc20" src="media/box-5-bc20.mp4?v=20261218-1" aria-label="BC 20k, clip 5" playsinline muted preload="auto"></video>

@@ -126,10 +126,12 @@ function comparison(root, button, reset, slider, status, rateAt, stamp) {
   reset.onclick = () => scrub(0);
   slider.oninput = () => scrub(Number(slider.value));
   document.addEventListener('visibilitychange', refresh);
+  // Four stacked clips can be much taller than a phone in landscape.
+  const threshold = root.id === 'examples' ? .06 : .15;
   const observer = new IntersectionObserver(entries => {
-    visible = entries[entries.length - 1].intersectionRatio >= .15;
+    visible = entries[entries.length - 1].intersectionRatio >= threshold;
     refresh();
-  }, {threshold: .15});
+  }, {threshold});
   observer.observe(root);
 
   function load(group, master, duration) {
@@ -197,8 +199,14 @@ function loadExamples(task) {
   setCamera();
   simulation.load(videos, clock, longest / 20);
 }
-for (const b of examples) b.onclick = () => loadExamples(b.dataset.scene);
-camera.onchange = setCamera;
+for (const b of examples) b.onclick = () => {
+  loadExamples(b.dataset.scene);
+  showFirstClip($('examples'));
+};
+camera.onchange = () => {
+  setCamera();
+  showFirstClip($('examples'));
+};
 
 // The real clips are encoded at 12×. Keep both views at 16× for the
 // approach and 8× for the grasp, lift and final ~0.7 s hold.
@@ -217,7 +225,35 @@ function loadTrial() {
   }
   hardware.load(real, real[0], 203 / 24);
 }
-trial.onchange = loadTrial;
+trial.onchange = () => {
+  loadTrial();
+  showFirstClip($('robot-pair'));
+};
 loadTrial();
-if (matchMedia('(max-width:680px)').matches) camera.value = 'front';
+// Reflow the existing players without reloading clips or resetting the shared clock.
+const narrow = matchMedia('(max-width:680px)');
+function showFirstClip(group) {
+  if (!narrow.matches) return;
+  const first = group.querySelector('.clip').getBoundingClientRect();
+  const bar = group.closest('.comparison').querySelector('.toolbar');
+  const overflow = first.bottom + bar.offsetHeight + 8 - window.innerHeight;
+  if (overflow > 0 && first.top > 8) window.scrollBy(0, Math.min(overflow, first.top - 8));
+}
+const trialToolbar = trial.parentElement;
+function placeTrialMenu() {
+  if (narrow.matches) document.querySelector('.real-options').prepend(trial);
+  else trialToolbar.append(trial);
+}
+placeTrialMenu();
+narrow.addEventListener('change', placeTrialMenu);
+for (const toggle of document.querySelectorAll('.view-toggle')) {
+  toggle.onclick = () => {
+    const group = $(toggle.getAttribute('aria-controls'));
+    const large = group.classList.toggle('large-view');
+    toggle.querySelector('span').textContent = large ? 'Side by side' : 'Enlarge';
+    toggle.querySelector('i').className = large ? 'fas fa-columns' : 'fas fa-expand-alt';
+    showFirstClip(group);
+  };
+}
+if (narrow.matches) camera.value = 'front';
 loadExamples('bowl');
