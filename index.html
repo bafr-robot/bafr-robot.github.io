@@ -48,7 +48,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./style.css?v=20261217-1">
   <link rel="stylesheet" href="rollouts.css?v=9">
-  <script src="rollouts.js?v=9" defer></script>
+  <script src="rollouts.js?v=20261218-1" defer></script>
 </head>
 <body>
 <main>
@@ -105,11 +105,11 @@
     <div class="toolbar" aria-label="Synchronized video controls">
       <button type="button" id="play">Play all</button>
       <button type="button" id="reset" aria-label="Start over" title="Start over">↺</button>
-      <input type="range" aria-label="Seek all four videos" id="time" min="0" max="11.6" step=".05" value="0">
-      <output id="stamp" for="time">0.0 / 11.6 s</output>
+      <input type="range" aria-label="Seek all four videos" id="time" min="0" max="8.2" step=".05" value="0">
+      <output id="stamp" for="time">0.0 / 8.2 s</output>
     </div>
     <p id="status" role="status"></p>
-    <p class="exports"><a id="movie" href="BAFR-bowl-comparison.mp4" download>Download 2×2 video</a></p>
+    <p class="exports"><a id="movie" href="BAFR-bowl-comparison.mp4?v=20261218-1" download>Download 2×2 video</a></p>
     <p class="fine">Selected examples · Different training budgets</p>
   </section>
   <section class="comparison hardware" id="real" aria-labelledby="real-title">
@@ -118,17 +118,17 @@
     <div class="example real-pair">
       <figure class="clip">
         <figcaption><div>BC only <span>· 20k steps</span></div><b id="result20" class="fail">✕ Failure</b></figcaption>
-        <video id="bc20" src="media/box-5-bc20.mp4" aria-label="BC 20k, clip 5" playsinline muted preload="auto"></video>
+        <video id="bc20" src="media/box-5-bc20.mp4?v=20261218-1" aria-label="BC 20k, clip 5" playsinline muted preload="auto"></video>
       </figure>
       <figure class="clip">
         <figcaption><div>BC only <span>· 5k steps</span></div><b id="result5">✓ Success</b></figcaption>
-        <video id="bc5" src="media/box-5-bc5.mp4" aria-label="BC 5k, clip 5" playsinline muted preload="auto"></video>
+        <video id="bc5" src="media/box-5-bc5.mp4?v=20261218-1" aria-label="BC 5k, clip 5" playsinline muted preload="auto"></video>
       </figure>
     </div>
     <div class="toolbar" aria-label="Real robot playback">
       <button id="real-play" type="button">Play both</button>
       <button id="real-reset" type="button" aria-label="Restart real robot clips" title="Start over">↺</button>
-      <input id="real-time" type="range" aria-label="Seek both real robot clips" min="0" max="9" step=".01" value="0">
+      <input id="real-time" type="range" aria-label="Seek both real robot clips" min="0" max="8.46" step=".01" value="0">
       <select id="real-trial" aria-label="Select a real robot clip">
         <option value="1">Clip 1</option>
         <option value="2">Clip 2</option>
